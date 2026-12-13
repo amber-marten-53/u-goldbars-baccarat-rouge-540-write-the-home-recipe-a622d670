@@ -26,11 +26,13 @@ MIN_CHARS, MAX_CHARS = 1, 1000
 def main():
     text = ENTRY.strip()
     assert MIN_CHARS <= len(text) <= MAX_CHARS, len(text)
+    assert not text.isspace(), "the gate refuses blank text"
     out_dir = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
     os.makedirs(out_dir, exist_ok=True)
-    with open(os.path.join(out_dir, "entry.txt"), "w", encoding="utf-8") as f:
+    path = os.path.join(out_dir, "entry.txt")
+    with open(path, "w", encoding="utf-8") as f:
         f.write(text)
-    print(f"{len(text)} chars")
+    print(f"wrote {path}: {len(text)} chars, {len(text.encode())} bytes")
 
 
 if __name__ == "__main__":
